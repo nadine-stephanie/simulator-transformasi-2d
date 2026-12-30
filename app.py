@@ -165,7 +165,7 @@ with eig:
         st.warning("D < 0: nilai eigen kompleks, tidak ada arah real yang tetap (contoh: rotasi 90°).")
     else:
         hasil = [perkalian_matriks_manual(A, [[v[0]], [v[1]]]) for _, v in pasangan]
-        fig, ax = bidang("v dan Av segaris", batas(hasil, [v for _, v in pasangan]))
+        fig, ax = bidang("v dan Av segaris", batas(*hasil, [v for _, v in pasangan]))
         for i, ((l, v), Av) in enumerate(zip(pasangan, hasil)):
             Av = [Av[0][0], Av[1][0]]
             warna = ["#e4572e", "#0f9d8a"][i]
